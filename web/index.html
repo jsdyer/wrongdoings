@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17201c">
-  <meta name="description" content="Browse published findings of wrongdoing at federal institutions. Read official case descriptions, recommendations and corrective measures.">
+  <meta name="theme-color" content="#672433">
+  <meta name="description" content="Search published findings at federal institutions. Compare two cases to see how each institution responded.">
   <title>Federal Wrongdoing Findings Search · CoolCode</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./app.js"></script>
+  <link rel="stylesheet" href="./styles.css?v=files2">
+  <script type="module" src="./app.js?v=files2"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/wrongdoings/">
 </head>
@@ -21,12 +21,23 @@
 </header>
 <main>
   <section class="hero"><div class="wrap hero-grid">
-    <div><p class="kicker">FEDERAL DISCLOSURE ARCHIVE</p><h1>The Government’s Wrongdoing Files<span aria-hidden="true">.</span></h1><p class="intro">Browse published findings of wrongdoing at federal institutions. Read official case descriptions, recommendations and corrective measures.</p></div>
+    <div><p class="kicker">Federal disclosures  /  Canada</p><h1>The Government’s <em>Wrongdoing Files</em></h1><p class="intro">Search published findings at federal institutions. Compare two cases to see how each institution responded.</p></div>
     <aside class="source-panel" aria-label="Dataset overview">
-      <p>FEDERAL DISCLOSURES</p>
-      <strong id="record-count">—</strong><span>published files</span>
+      <svg aria-hidden="true" viewBox="0 0 260 164" width="260" height="164">
+ <g stroke="#412c27" stroke-width="1.6" stroke-linejoin="round">
+ <path fill="#65202f" d="M30 43l192-15 21 116L47 160z"/>
+ <g transform="rotate(-6 119 85)">
+ <path fill="#d29446" d="M19 30V14q0-4 5-4h59l12 11h128q6 0 6 7v113H19Z"/>
+ <path fill="#fff7e6" d="M31 28h184v105H31z"/><path fill="#f5eedb" d="M36 23h183v112H36z"/>
+ <path fill="#fefcf5" d="M40 20h183v106H40z"/>
+ <path stroke="#9a9489" d="M49 27h85m-85 6h76m-76 6h100"/>
+ <path stroke="#a23537" stroke-width="4" d="M164 28h48"/>
+ <path fill="#f2c879" d="M18 41h129l10-9h73q5 0 5 4l-5 101q0 6-6 6H23Z"/>
+ </g>
+ </g></svg>
+      <div><strong id="record-count">—</strong> published files
       <small id="institutions">Preparing the snapshot</small>
-      <small id="record-date"></small>
+      </div><small id="record-date"></small>
     </aside>
   </div></section>
   <div class="wrap main-grid" id="research">
@@ -44,8 +55,8 @@
         </div>
       </form>
       <div class="results-head"><div><h2>Published files</h2><p id="status" role="status" aria-live="polite">Loading searchable data…</p></div><button class="ghost" id="reset" type="button">Reset filters</button></div>
-      <div class="panel compare-tray" id="compare-tray" hidden><p id="compare-status"></p><div><button id="compare-open" type="button" class="primary">Compare notes</button> <button id="compare-clear" type="button">Clear</button></div></div>
-      <div id="results"></div>
+      <div id="results" tabindex="-1" aria-label="Matching files"></div>
+      <div class="panel compare-tray" id="compare-tray" hidden><p id="compare-status" role="status"></p><div><button id="compare-open" type="button" class="primary">Compare files</button> <button id="compare-clear" type="button">Clear</button></div></div>
       <nav class="pager" id="pagination" aria-label="Result pages" hidden><button id="previous" type="button">← Previous</button><span id="page-info"></span><button id="next" type="button">Next →</button></nav>
     </section>
     <aside class="side">

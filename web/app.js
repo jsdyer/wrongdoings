@@ -113,7 +113,7 @@ function card(row) {
   if (preview) article.append(el("p", preview, "summary"));
   const actions = el("div", null, "actions");
   actions.append(button("Read record", () => openRecord(row), "primary"));
-  if (manifest.compare) {
+  {
     const compare = button(selected.has(row.id) ? "Selected ✓" : "Select for comparison", () => {
       if (selected.has(row.id)) selected.delete(row.id);
       else if (selected.size < 2) selected.set(row.id, row);
@@ -151,7 +151,17 @@ function render(data) {
 
 function updateCompare() {
   $("compare-tray").hidden = !selected.size;
-  $("compare-status").textContent = selected.size === 2 ? "Two notes selected" : "Select one more note to compare";
+  const tray = $("compare-status");
+  tray.replaceChildren(selected.size === 2 ? "Ready to compare " : "Choose a second file ");
+  for (const [id, row] of selected) {
+    const remove = button((row.ref || row.date || "File") + " ×", () => {
+      selected.delete(id);
+      updateCompare();
+      (selected.size ? $("compare-clear") : $("results")).focus();
+    });
+    remove.setAttribute("aria-label", "Remove " + displayMeta(row));
+    tray.append(remove);
+  }
   $("compare-open").disabled = selected.size !== 2;
   for (const b of results.querySelectorAll("[data-compare]")) {
     const included = selected.has(b.dataset.compare);
@@ -239,9 +249,17 @@ async function openRecord(row) {
 async function compare() {
   if (selected.size !== 2) return;
   const pair = [...selected.values()];
-  const [token, body] = dialogShell("Compare prepared notes");
+  const [token, body] = dialogShell("Compare published files");
   const grid = el("div", null, "comparison");
   body.append(grid);
+  const focus = el("select");
+  const label = el("label", "Read side by side ", "section-choice");
+  const all = el("option", "All sections");
+  all.value = "";
+  focus.append(all);
+  label.append(focus);
+  label.hidden = true;
+  body.prepend(label);
   await Promise.allSettled(pair.map(async row => {
     const column = el("article");
     recordHeader(row, column, true);
@@ -251,6 +269,18 @@ async function compare() {
       if (token === detailRequest) writeSections(column, sections);
     } catch { column.append(el("p", "Full text unavailable.")); }
   }));
+  if (token !== detailRequest) return;
+  const headings = new Set([...grid.querySelectorAll(".detail-section h3")].map(el => el.textContent.replace(/ \((English|French) source\)$/, "")));
+  for (const name of headings) focus.append(el("option", name));
+  label.hidden = headings.size < 2;
+  focus.addEventListener("change", () => {
+    for (const article of grid.children) {
+      article.querySelector(".no-section")?.remove();
+      const sections = [...article.querySelectorAll(".detail-section")];
+      for (const section of sections) section.hidden = !!focus.value && section.firstChild.textContent.replace(/ \((English|French) source\)$/, "") !== focus.value;
+      if (sections.length && sections.every(section => section.hidden)) article.append(el("p", "No text supplied for this section.", "no-section"));
+    }
+  });
 }
 
 function reset() {
@@ -271,9 +301,9 @@ $("clear-query").addEventListener("click", () => { query.value = ""; refresh(); 
 for (const id of ["org", "year", "category", "lang"]) $(id).addEventListener("change", refresh);
 $("reset").addEventListener("click", reset);
 $("compare-open").addEventListener("click", compare);
-$("compare-clear").addEventListener("click", () => { selected.clear(); updateCompare(); });
-$("previous").addEventListener("click", () => { if (page) { page--; search(); } });
-$("next").addEventListener("click", () => { if ((page + 1) * limit < total) { page++; search(); } });
+$("compare-clear").addEventListener("click", () => { selected.clear(); updateCompare(); $("results").focus(); });
+$("previous").addEventListener("click", () => { if (page) { page--; search(); results.focus(); results.scrollIntoView(); } });
+$("next").addEventListener("click", () => { if ((page + 1) * limit < total) { page++; search(); results.focus(); results.scrollIntoView(); } });
 dialog.addEventListener("close", () => detailRequest++);
 try {
   worker = new Worker(new URL("./worker.mjs", import.meta.url), { type: "module" });

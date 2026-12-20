@@ -10,6 +10,8 @@ Search the federal [Acts of Founded Wrongdoing catalogue](https://open.canada.ca
 
 The dataset reports published founded cases under the Public Servants Disclosure Protection Act. It does not enumerate every complaint or assess the prevalence of wrongdoing in an institution. Dates are file dates from the source. The app does not add allegations, infer identities, or rank institutions.
 
+Select two published files, even across searches or pages, to compare the original text by section. Use the file references in the comparison bar to remove a selection. Selections stay in this tab until cleared or reloaded. Shared record links still open a single disclosure.
+
 ## Build and preview
 
 ```sh
